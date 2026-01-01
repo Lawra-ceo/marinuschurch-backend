@@ -30,12 +30,19 @@ app.use('/gallery', GalleryRoute);
 app.use('/church', adminrouter);
 
 // Database connection
-mongoose.connect('mongodb+srv://Lawrance:Macvel143@cluster0.ux5cvqo.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0').then(() => {
-   console.log('Connected to MongoDB');
-}).catch((error) => {
-   console.error('Database connection error:', error);
-});
+// Database connection
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => {
+    console.log('MongoDB connected successfully');
+  })
+  .catch((error) => {
+    console.error('Database connection error:', error);
+  });
 
-app.listen(3000, () => {
-   console.log('Server is running on port 3000');
+// Start server
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
 });
